@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模型管理中心 · ScreenLingo</title>
+  <link rel="icon" href="icons/sl32.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="models.css">
+  <script defer src="platform.js"></script>
+  <script defer src="models.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>
+    <symbol id="language" viewBox="0 0 24 24"><path d="M2 5h12M8 2v3m4 0c-1 6-5 9-10 11m3-8c1 3 3 5 6 6m1 7 4.5-12 5 12M14 17h6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="disk" viewBox="0 0 24 24"><path d="M3 13 6 5h12l3 8M6 16h1m3 0h1"/><rect x="3" y="12" width="18" height="8" rx="2"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m6 18 12-12M7 6h11v11"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <img src="icons/sl128.png" width="28" height="28" alt="">
+      <strong>ScreenLingo</strong>
+      <span id="version"></span>
+      <nav><a aria-current="page">模型管理</a><a href="options.html" target="_blank" rel="noopener">翻译服务</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <div>
+        <h1>模型管理中心</h1>
+        <p>视频已有字幕？只选翻译服务就好。需要从声音生成字幕时，再下载一个听写模型。</p>
+      </div>
+      <div class="connection" id="connection">正在连接助手</div>
+    </div>
+    <output role="status" id="notice" hidden></output>
+    <div class="layout">
+      <div class="lists">
+        <section>
+          <div class="section-head">
+            <span class="symbol"><svg><use href="#audio"/></svg></span>
+            <h2>本机听写</h2><span>音频留在电脑上</span>
+          </div>
+          <div class="panel" id="speech"></div>
+          <p class="caption">每个听写模型含 1.25 MB 的 <a id="vad" target="_blank" rel="noreferrer">Silero 人声检测组件</a>，随所选模型一起下载。</p>
+        </section>
+        <section>
+          <div class="section-head">
+            <span class="symbol purple"><svg><use href="#language"/></svg></span>
+            <h2>本机翻译</h2><span>离线翻译字幕</span>
+          </div>
+          <div class="panel" id="translation"></div>
+          <p class="caption">下载前请查看模型来源与许可。下载时保持此页打开，离开后可手动继续。</p>
+        </section>
+      </div>
+      <aside>
+        <section class="panel setting">
+          <h2><svg><use href="#disk"/></svg>模型存储</h2>
+          <div class="stats"><span id="usage">—</span><span id="installed"></span></div>
+          <div class="split"><label for="folder">下载位置</label><button id="folder" disabled>更改</button></div>
+          <code id="path"></code>
+          <p>更改仅影响新任务，已保存的文件留在原处。</p>
+          <hr>
+          <div class="split">
+            <h2><svg><use href="#chip"/></svg><label for="backend">本机翻译设备</label></h2>
+            <button id="devices" disabled>检测显卡</button>
+          </div>
+          <select id="backend" disabled></select>
+          <p id="deviceHint">检测后可选择支持 Vulkan 的显卡。切换后请在扩展弹窗卸载已加载的模型。</p>
+        </section>
+        <section class="online">
+          <h2>想用在线翻译？</h2>
+          <p>可跳过本机翻译模型。选用 API 后，字幕文本和命中术语会发给服务商，可能计费。</p>
+          <a class="shortcut" href="options.html#deepseek" target="_blank" rel="noopener">配置 DeepSeek <svg><use href="#link"/></svg></a>
+          <a class="shortcut" href="options.html" target="_blank" rel="noopener">其他 OpenAI 兼容服务 <svg><use href="#link"/></svg></a>
+        </section>
+        <p class="tip">准备就绪后，回到视频页，点击工具栏中的 ScreenLingo 选择字幕来源和翻译服务。</p>
+      </aside>
+    </div>
+  </main>
+  <template id="row">
+    <article>
+      <div class="body">
+        <div class="title"><h3></h3><span class="tag"></span><span class="state"></span></div>
+        <p class="detail"></p>
+        <div class="info"><span class="size"></span><a target="_blank" rel="noreferrer"></a></div>
+      </div>
+      <div class="actions"></div>
+      <div class="progress" hidden><progress max="1"></progress><p></p></div>
+    </article>
+  </template>
+  <dialog aria-labelledby="promptTitle" id="prompt">
+    <h2 id="promptTitle"></h2>
+    <p id="description"></p>
+    <code id="files"></code>
+    <form method="dialog">
+      <button value="cancel" autofocus>取消</button>
+      <button id="approve" value="ok"></button>
+    </form>
+  </dialog>
+</body>
+</html>

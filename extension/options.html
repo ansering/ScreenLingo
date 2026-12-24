@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>翻译服务 · ScreenLingo</title>
+  <link rel="icon" href="icons/sl32.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="options.css">
+  <script src="platform.js" defer></script>
+  <script src="options.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container brand">
+      <img src="icons/sl128.png" width="22" height="22" alt="">
+      <strong>ScreenLingo</strong>
+      <a id="modelCenter" href="models.html" hidden>模型管理</a>
+      <span>扩展设置</span>
+      <span id="version"></span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>翻译服务</h1>
+      <p class="intro">默认使用本机翻译。保存配置后，在视频页打开 ScreenLingo，从「翻译服务」里选择要使用的模型。</p>
+    </div>
+
+    <fieldset id="controls" disabled>
+      <div class="workspace">
+        <aside>
+          <div class="row side-head">
+            <h2>已保存 <span id="count"></span></h2>
+            <button id="add" type="button">新增</button>
+          </div>
+          <nav id="profiles" aria-label="选择要编辑的配置"></nav>
+          <div id="empty" hidden>
+            <p>还没有保存的配置</p>
+          </div>
+          <section class="privacy">
+            <h3>隐私与费用</h3>
+            <p>待译字幕、翻译指令和命中术语会发送给供应商。音频和画面留在本机。</p>
+            <p>翻译和试译均按供应商规则计费。</p>
+          </section>
+        </aside>
+
+        <form id="config" autocomplete="off" novalidate>
+          <div class="row form-head">
+            <h2 id="formTitle">新增配置</h2>
+            <span class="protocol">OpenAI 兼容</span>
+          </div>
+          <div class="field">
+            <label for="baseUrl">服务地址 <span>Base URL</span></label>
+            <input id="baseUrl" type="url" inputmode="url" required spellcheck="false"
+              placeholder="https://api.example.com/v1" aria-describedby="endpoint">
+            <p id="endpoint"></p>
+          </div>
+          <div class="field">
+            <label for="model">模型名 <span>Model</span></label>
+            <input id="model" type="text" required spellcheck="false" placeholder="填写供应商提供的模型 ID">
+          </div>
+          <div class="field">
+            <label for="apiKey">密钥 <span>API Key</span></label>
+            <input id="apiKey" type="password" autocomplete="off" required spellcheck="false"
+              placeholder="输入 API Key" aria-describedby="keyHint">
+            <p id="keyHint"></p>
+          </div>
+          <div class="actions">
+            <p id="sample">试译只发送固定例句 <q lang="en">The computer is ready.</q></p>
+            <div class="row">
+              <button id="remove" type="button" hidden>删除</button>
+              <button id="test" type="button" aria-describedby="sample">试译一句</button>
+              <button id="save" class="primary" type="submit">保存配置</button>
+            </div>
+          </div>
+          <output id="status" role="status" aria-live="polite"></output>
+        </form>
+      </div>
+    </fieldset>
+  </main>
+
+  <dialog id="deleteDialog" aria-labelledby="deleteTitle" aria-describedby="deleteProfile deleteHint">
+    <h2 id="deleteTitle">删除这份配置？</h2>
+    <p id="deleteProfile"></p>
+    <p id="deleteHint">将从本机删除这份配置及其密钥，不影响供应商账号。</p>
+    <form class="row" method="dialog">
+      <button autofocus>取消</button>
+      <button id="confirmDelete" type="button">确认删除</button>
+    </form>
+  </dialog>
+</body>
+</html>

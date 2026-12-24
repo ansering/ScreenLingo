@@ -1,0 +1,12 @@
+{
+  "CTranslate2.txt": "https://raw.githubusercontent.com/OpenNMT/CTranslate2/v4.9.3/LICENSE",
+  "tokenizers.txt": "https://raw.githubusercontent.com/huggingface/tokenizers/v0.23.3/LICENSE",
+  "llama.cpp.txt": "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/LICENSE",
+  "Ollama.txt": "https://raw.githubusercontent.com/ollama/ollama/main/LICENSE",
+  "LLVM.txt": "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-18.1.8/llvm/LICENSE.TXT",
+  "winpthreads.txt": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/master/mingw-w64-libraries/winpthreads/COPYING",
+  "libffi.txt": "https://raw.githubusercontent.com/libffi/libffi/master/LICENSE",
+  "zlib.txt": "https://raw.githubusercontent.com/madler/zlib/develop/LICENSE",
+  "OpenSSL.txt": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5/LICENSE.txt",
+  "Intel-OpenMP.txt": "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-18.1.8/openmp/LICENSE.TXT"
+}

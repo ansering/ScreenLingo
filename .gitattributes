@@ -1,0 +1,6 @@
+*.mp4 binary
+*.vtt text eol=lf
+*.cmd text eol=crlf
+*.png binary
+extension/vendor/mediabunny.min.js binary
+extension/vendor/MPL-2.0.txt text eol=lf

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>ScreenLingo · 本地回归样片</title>
+<style>
+  body { margin: 16px; color: white; background: #182630; }
+  video { vertical-align: top; }
+</style>
+<video id="lesson" width="800" controls preload="auto" src="/sample.mp4">
+  <track kind="subtitles" label="English" srclang="en" src="/sample.vtt" default>
+</video>
+<video id="other" width="320" controls preload="auto" src="/sample.mp4"></video>
+<script>
+  const lesson = document.querySelector('#lesson');
+  const other = document.querySelector('#other');
+  const chinese = lesson.addTextTrack('subtitles', '简体中文', 'zh-Hans');
+  chinese.addCue(new VTTCue(0.952, 2.794, '处理器读取下一条指令。'));
+  chinese.mode = 'disabled';
+  lesson.textTracks[0].mode = 'showing';
+  other.volume = 0.37;
+  const outputTrack = video => Array.from(video.textTracks).find(t => t.label === 'ScreenLingo');
+  const currentCue = video => outputTrack(video)?.activeCues?.[0]?.text || '';
+  const modes = video => Array.from(video.textTracks, t => t.mode);
+</script>
+</html>

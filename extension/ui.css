@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light;
+  --ink: #09090b;
+  --text: #27272a;
+  --muted: #71717a;
+  --subtle: #a1a1aa;
+  --surface: #ffffff;
+  --surface-alt: #f8f8fa;
+  --tint: #f4f4f5;
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
+  --accent: #18181b;
+  --green: #10b981;
+  --amber: #b45309;
+  --amber-bg: #fffbeb;
+  --amber-line: #fde68a;
+  --red: #dc2626;
+  --red-bg: #fef2f2;
+  --red-line: #fecaca;
+  --radius: 6px;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, h3, p, fieldset { margin: 0; }
+svg {
+  width: 15px; height: 15px; flex: none;
+  stroke: currentColor; fill: none; stroke-width: 1.75;
+  stroke-linejoin: round; stroke-linecap: round;
+}
+.row, .brand, button { display: flex; align-items: center; gap: 8px; }
+button, select, input, textarea {
+  margin: 0; padding: 0;
+  font: inherit; color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  transition: border-color .12s, color .12s, background-color .12s;
+}
+button, select, summary, input[type=checkbox], input[type=radio] { cursor: pointer; }
+button {
+  justify-content: center; gap: 6px; white-space: nowrap;
+  padding: 6px 12px;
+  font-weight: 500; color: var(--text);
+}
+button:enabled:hover { background-color: var(--tint); border-color: var(--line-strong); color: var(--ink); }
+button:enabled:active { background-color: #ebebee; }
+button:disabled, select:disabled {
+  color: var(--subtle);
+  background-color: var(--surface-alt);
+  border-color: var(--line);
+  cursor: default;
+}
+:is(input, textarea, select):enabled:hover { border-color: var(--line-strong); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.primary {
+  color: #ffffff;
+  border-color: var(--accent);
+  background: var(--accent);
+  font-weight: 600;
+}
+.primary:enabled:hover {
+  color: #ffffff;
+  background: #27272a;
+  border-color: #27272a;
+}
+.primary:enabled:active {
+  background: #09090b;
+}
+.primary:disabled {
+  color: #ffffff;
+  background: #d4d4d8;
+  border-color: #d4d4d8;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; }
+}

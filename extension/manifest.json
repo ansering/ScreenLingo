@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "ScreenLingo · 同页双语字幕",
+  "version": "0.7.1",
+  "description": "网页双语字幕和本机听写。翻译默认使用本机模型，也可配置 OpenAI 兼容文字翻译服务。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArPEjEoVjSfydSNFEY6sD2ICDLkSFpEnd8rdpgM/1jrECmDkUkKSdj7OeZo/yu2ERBHCEFLmSIyHrVuFo7toNXDuwL7VQZmtTWNvSqKVc/WjLYEogDJpl6mTk27M4SDQh+3qbjSBffNq1eGX6TMmY8c0fGNzDFuc9pscte92i0nXHNtm4CTV7i4EdUA5MnaKxf8fRm+xZTSAg8YLGHV8Dvn3AL/gA9Ox4tTSSvF7pFAfhpUkA+5DrHebjlq2Aotc5/FRFJGg5cwjcFScqc5oQpNVpoJI1UGEj2/w4FR3b1pmD7j4Dvf3f4keHdt/XWCSOHJrxVraUyNd7Gef5tkrFJQIDAQAB",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ScreenLingo · 视频字幕"
+  },
+  "icons": {
+    "16": "icons/sl16.png",
+    "32": "icons/sl32.png",
+    "48": "icons/sl48.png",
+    "128": "icons/sl128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pcm-worklet.js"
+      ],
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ]
+    }
+  ]
+}

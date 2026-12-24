@@ -1,0 +1,364 @@
+:root {
+  font-size: 14px;
+  line-height: 1.55;
+  background: var(--surface-alt);
+}
+body {
+  min-height: 100vh;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface-alt);
+}
+.container {
+  width: min(920px, 100% - 48px);
+  margin-inline: auto;
+}
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  min-height: 52px;
+  gap: 8px;
+}
+#modelCenter {
+  margin-left: 16px;
+  font-size: 13px;
+  color: #4653c8;
+  text-decoration: none;
+}
+#modelCenter:hover { text-decoration: underline; }
+.brand img {
+  border-radius: 5px;
+}
+.brand strong {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+}
+.brand span {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.brand strong + span {
+  margin-left: 4px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+#version {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+main {
+  padding-block: clamp(24px, 4.5vh, 44px);
+}
+.page-head {
+  margin-bottom: 20px;
+}
+h1 {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.3px;
+  line-height: 1.3;
+}
+.intro {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin-top: 6px;
+}
+
+fieldset {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+  overflow: hidden;
+}
+.row {
+  justify-content: space-between;
+}
+h2 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+button {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+input:disabled {
+  background: var(--surface-alt);
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px;
+  background: var(--surface-alt);
+  border-right: 1px solid var(--line);
+  min-width: 0;
+  gap: 14px;
+}
+aside h2 {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+#count,
+label span {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+  margin-left: 4px;
+}
+#add {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+#profiles {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: minmax(0, 1fr);
+  max-height: 46vh;
+  overflow: auto;
+}
+#profiles:empty,
+#status:empty {
+  display: none;
+}
+#profiles button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  background: transparent;
+  border-radius: 6px;
+  border-color: transparent;
+  padding: 8px 10px;
+  text-align: left;
+}
+#profiles button:enabled:hover {
+  background: #efeff1;
+}
+#profiles button[aria-current] {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+}
+#profiles span {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 13px;
+}
+#profiles span + span {
+  font-weight: 400;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+#empty {
+  padding: 20px 8px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12.5px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+}
+.privacy {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.privacy h3 {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+.privacy p,
+.field p,
+#sample {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+#config {
+  padding: 24px clamp(20px, 3.5vw, 34px) 26px;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.form-head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f1f3;
+}
+.protocol {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--tint);
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+input {
+  width: 100%;
+  padding: 8px 11px;
+  font-size: 13.5px;
+  background: var(--surface);
+}
+input::placeholder {
+  color: var(--subtle);
+}
+input[aria-invalid] {
+  border-color: var(--red);
+}
+#endpoint,
+#status,
+#deleteProfile {
+  overflow-wrap: anywhere;
+}
+#endpoint[data-error],
+#remove,
+#status[data-error] {
+  color: var(--red);
+}
+
+.actions {
+  border-top: 1px solid #f1f1f3;
+  padding-top: 16px;
+}
+#sample {
+  margin: 0 0 12px;
+}
+q {
+  quotes: "“" "”";
+  color: var(--ink);
+}
+#test {
+  margin-left: auto;
+}
+#remove {
+  padding-inline: 10px;
+  background: transparent;
+  border-color: transparent;
+}
+#remove:enabled:hover {
+  background: var(--red-bg);
+  border-color: var(--red-line);
+}
+#status {
+  margin-top: -2px;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 13px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  white-space: pre-line;
+}
+#status[data-error] {
+  background: var(--red-bg);
+  border-color: var(--red-line);
+}
+
+dialog {
+  width: min(380px, 100% - 32px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  color: var(--ink);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .18);
+}
+dialog::backdrop {
+  background: rgba(9, 9, 11, .42);
+}
+dialog p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 10px;
+}
+#deleteProfile {
+  white-space: pre-line;
+  color: var(--ink);
+  font-weight: 500;
+}
+dialog .row {
+  margin-top: 18px;
+  justify-content: flex-end;
+}
+#confirmDelete {
+  color: #ffffff;
+  background: var(--red);
+  border-color: var(--red);
+}
+#confirmDelete:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+@media (max-width: 760px) {
+  .container {
+    width: min(560px, 100% - 24px);
+  }
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  aside {
+    padding: 14px 16px;
+    gap: 10px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  #profiles {
+    display: flex;
+  }
+  #profiles button {
+    flex: 0 0 auto;
+    max-width: 78%;
+    padding: 6px 10px;
+  }
+  #empty {
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .privacy h3 {
+    display: none;
+  }
+  .privacy {
+    padding-top: 10px;
+  }
+  .privacy p {
+    display: inline;
+  }
+  #config {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .brand strong + span {
+    display: none;
+  }
+  .actions .row {
+    gap: 6px;
+  }
+  .actions button {
+    padding-inline: 9px;
+  }
+}

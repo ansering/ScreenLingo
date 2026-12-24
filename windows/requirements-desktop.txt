@@ -1,0 +1,12 @@
+# Windows x64 desktop build. Shared inference dependencies live alongside this file.
+-r requirements.txt
+sherpa-onnx==2.0.4
+sherpa-onnx-core==2.0.4
+colorama==0.4.6
+flatbuffers==26.12.11
+packaging==26.4
+protobuf==7.37.0
+PyYAML==6.0.5
+tokenizers==0.23.3
+tqdm==4.70.2
+typing-extensions==4.16.0

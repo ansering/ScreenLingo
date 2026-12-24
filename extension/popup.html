@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScreenLingo · 视频字幕</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+  <script src="platform.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header class="brand">
+    <img src="icons/sl128.png" width="22" height="22" alt="">
+    <h1>ScreenLingo</h1>
+    <button id="models" type="button" hidden>模型管理</button>
+    <span id="mode">本机处理</span>
+  </header>
+
+  <main>
+    <div class="group">
+      <div class="field">
+        <span class="label">目标视频</span>
+        <div class="control-row">
+          <select id="video" aria-label="当前视频" disabled></select>
+          <button id="refresh" class="icon-btn" aria-label="重新扫描视频和字幕" title="重新扫描视频和字幕" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6m5.8-.6a8 8 0 1 0-.5 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <label class="field">
+        <span class="label">字幕来源</span>
+        <select id="source" disabled></select>
+      </label>
+
+      <small id="trackHint" class="subnote" hidden></small>
+
+      <div id="import" class="subpanel" hidden>
+        <input id="file" aria-label="选择 UTF-8 格式的 SRT 或 WebVTT 文件" type="file" accept=".srt,.vtt">
+        <small id="filename">请选择 UTF-8 编码的 .srt 或 .vtt 字幕</small>
+      </div>
+
+      <div id="consent" class="subpanel" hidden>
+        <div class="wait-bar">
+          <div class="wait-meta">
+            <span id="mp4Note" hidden>原播放器 · 预读 12–18s 音频</span>
+            <span id="liveNote" hidden title="仅支持 1 倍速点播">1× · 缓冲 <output id="delaySeconds" for="bufferSeconds">5</output> 秒</span>
+          </div>
+          <label id="sentenceOption" class="wait" hidden title="原文分段显示，同一句共用完整译文。关闭后逐段快译。">
+            <span>整句翻译</span>
+            <input id="sentenceTranslation" type="checkbox" checked aria-describedby="sentenceNote">
+          </label>
+          <label class="wait" title="默认连续播放，开启后等译文到齐再续播">
+            <span>等待字幕</span>
+            <input id="waitForCaptions" type="checkbox" aria-describedby="waitNote">
+          </label>
+        </div>
+        <div id="bufferControl" hidden>
+          <input id="bufferSeconds" type="range" min="8" max="30" step="1" value="12"
+                 aria-label="同页听写缓冲时间" aria-describedby="bufferHint">
+          <button type="button" id="slowBuffer" value="20" title="给慢语速和句中停顿留出更多时间">慢语速 20 秒</button>
+          <button type="button" id="resetBuffer">默认</button>
+        </div>
+        <span id="bufferHint" hidden>按秒调整。缓冲越长，开播和拖动后等待越久。整句模式下也会多等一会儿再断句。</span>
+        <span id="sentenceNote" hidden>在同页听写中合并未讲完的片段，原文按原时间切换。关闭后逐段快译。</span>
+        <span id="waitNote" class="sr-hint" hidden>默认连续播放，开启后等译文再续播。</span>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="field">
+        <span class="label">翻译语言</span>
+        <div class="languages">
+          <select id="sourceLang" aria-label="原语言偏好" title="原语言偏好">
+            <option value="auto">自动识别</option>
+            <option value="en">英语</option>
+            <option value="ja">日语</option>
+            <option value="zh">中文</option>
+          </select>
+          <span class="arrow" aria-hidden="true">→</span>
+          <select id="targetLang" aria-label="翻译为" title="翻译为">
+            <option value="zh-Hans">简体中文</option>
+            <option value="ja">日语</option>
+            <option value="en">英语</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" id="speechModelRow" hidden>
+        <label class="label" for="speechModel">听写模型</label>
+        <div class="control-row">
+          <select id="speechModel" title="Kotoba 只需安装一次。未安装时在项目目录运行 .\.venv\Scripts\python.exe windows\prepare_japanese.py">
+            <option value="small">通用 small（默认）</option>
+            <option value="kotoba">日语专用 Kotoba</option>
+          </select>
+          <label class="wait" title="帮助听清日语耳语和轻声短答。背景音也可能被听成对白。">
+            <span>轻声增强</span>
+            <input id="softSpeech" type="checkbox" aria-describedby="softNote">
+          </label>
+          <span id="softNote" hidden>增强日语耳语和轻声短答的识别。视频音量不变，背景音也可能被听成对白。</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label">翻译服务</span>
+        <div class="control-row">
+          <select id="provider" aria-label="翻译服务" aria-describedby="providerNote" disabled></select>
+          <button id="apiSettings" type="button" title="管理 OpenAI 兼容翻译服务">配置 API</button>
+        </div>
+      </div>
+
+      <small id="providerNote" class="subnote warn" hidden></small>
+
+      <div class="field">
+        <span class="label" id="displayTitle">字幕显示</span>
+        <form id="display" role="radiogroup" aria-labelledby="displayTitle">
+          <label><input type="radio" name="mode" value="both" checked>双语</label>
+          <label><input type="radio" name="mode" value="translated">仅译文</label>
+          <label><input type="radio" name="mode" value="original">仅原文</label>
+        </form>
+      </div>
+    </div>
+
+    <div class="drawers">
+      <details id="advanced" name="more">
+        <summary>
+          <span>时间微调与术语<span id="quickTitle"> · 快速预热</span></span>
+        </summary>
+        <div class="drawer-body">
+          <div class="split">
+            <label>字幕偏移（毫秒）
+              <input id="offset" type="number" step="100" value="0" title="正数延后，负数提前">
+            </label>
+            <label>翻译领域
+              <select id="domain">
+                <option value="general">通用</option>
+                <option value="cpu">CPU 课程</option>
+              </select>
+            </label>
+          </div>
+          <label>个人术语表 · 每行一组
+            <textarea id="terms" maxlength="600" spellcheck="false" rows="2" placeholder="pipeline = 流水线&#10;register = 寄存器"></textarea>
+          </label>
+          <div class="quick" id="quick">
+            <button id="fastWarm" type="button" aria-describedby="fastNote" disabled>本次快速预热（实验）</button>
+            <small id="fastNote">本次翻译尝试 Vulkan，卸载模型后恢复默认。</small>
+          </div>
+        </div>
+      </details>
+
+      <details id="correction" name="more" hidden>
+        <summary>修正原句 · 仅本次会话</summary>
+        <div class="drawer-body">
+          <div class="row">
+            <button class="grow" id="previous" type="button">上一句</button>
+            <button class="grow" id="current" type="button">当前句</button>
+            <button class="grow" id="next" type="button">下一句</button>
+          </div>
+          <label><span id="position">原文</span>
+            <textarea id="revision" rows="2" spellcheck="false"></textarea>
+          </label>
+          <button id="correct" type="button">应用修正</button>
+        </div>
+      </details>
+    </div>
+
+    <section aria-label="字幕会话">
+      <output id="status" role="status">正在查找视频…</output>
+      <div class="actions">
+        <button id="start" class="grow primary" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M7 5.5C7 4.4 8.2 3.7 9.1 4.3l10.2 6.5c.9.6.9 1.8 0 2.4L9.1 19.7C8.2 20.3 7 19.6 7 18.5Z"/></svg>
+          <span>开启字幕</span>
+        </button>
+        <button id="hide" disabled><span>隐藏</span></button>
+        <button id="stop" disabled>停止</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <output id="model">模型未加载</output>
+    <div class="foot-actions">
+      <button id="warm" title="加载本机听写和翻译模型，无需采集音画">预热模型</button>
+      <button id="unload" title="停止当前模型任务并断开本机助手" disabled>卸载模型</button>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,158 @@
+{
+  "parakeet": {
+    "name": "Parakeet 日语对话",
+    "kind": "speech",
+    "tag": "INT8",
+    "detail": "针对日语对话和短句。手选日语，在同页听写中使用。",
+    "source": "https://huggingface.co/ktat/sherpa-onnx-nemo-parakeet-tdt_ctc-0.6b-ja-dialogue-int8",
+    "license": "CC BY 4.0 · ktat 转换版",
+    "files": [
+      {
+        "file": "decoder.int8.onnx",
+        "url": "https://huggingface.co/ktat/sherpa-onnx-nemo-parakeet-tdt_ctc-0.6b-ja-dialogue-int8/resolve/4ea97833ccd81634bdc515bca64ee1c600469ff7/decoder.int8.onnx",
+        "size": 8568472,
+        "sha256": "68cfa74088f217f964a06caef4e29c73ae8cc19959cda7439326a68a978a040a"
+      },
+      {
+        "file": "encoder.int8.onnx",
+        "url": "https://huggingface.co/ktat/sherpa-onnx-nemo-parakeet-tdt_ctc-0.6b-ja-dialogue-int8/resolve/4ea97833ccd81634bdc515bca64ee1c600469ff7/encoder.int8.onnx",
+        "size": 652467723,
+        "sha256": "d72b735fc915629ac64a7a34865d8b84a8bccb64404940ebdecb1d48dc911358"
+      },
+      {
+        "file": "joiner.int8.onnx",
+        "url": "https://huggingface.co/ktat/sherpa-onnx-nemo-parakeet-tdt_ctc-0.6b-ja-dialogue-int8/resolve/4ea97833ccd81634bdc515bca64ee1c600469ff7/joiner.int8.onnx",
+        "size": 3057993,
+        "sha256": "5ccafc4643b4fe667abcbc790ff91f8719d616718336765a72fcbab270ba2ac0"
+      },
+      {
+        "file": "tokens.txt",
+        "url": "https://huggingface.co/ktat/sherpa-onnx-nemo-parakeet-tdt_ctc-0.6b-ja-dialogue-int8/resolve/4ea97833ccd81634bdc515bca64ee1c600469ff7/tokens.txt",
+        "size": 28557,
+        "sha256": "732f64c53909f2620c713f4106b487d92e6f54a6915b3cd3d1dbd32f9f4f392a"
+      }
+    ]
+  },
+  "small": {
+    "name": "Whisper small",
+    "kind": "speech",
+    "tag": "多语言",
+    "detail": "用于英语、中文、自动识别和 MP4 原片听写，也支持日语。",
+    "source": "https://huggingface.co/Systran/faster-whisper-small",
+    "license": "模型卡与许可",
+    "files": [
+      {
+        "file": "config.json",
+        "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/config.json",
+        "size": 2370,
+        "sha256": "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828"
+      },
+      {
+        "file": "model.bin",
+        "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/model.bin",
+        "size": 483546902,
+        "sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671"
+      },
+      {
+        "file": "tokenizer.json",
+        "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/tokenizer.json",
+        "size": 2203239,
+        "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+      },
+      {
+        "file": "vocabulary.txt",
+        "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/vocabulary.txt",
+        "size": 459861,
+        "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+      }
+    ]
+  },
+  "kotoba": {
+    "name": "Kotoba Whisper v2",
+    "kind": "speech",
+    "tag": "日语",
+    "detail": "日语同页听写的另一种选择，适合对照辨认连续讲话。",
+    "source": "https://huggingface.co/kotoba-tech/kotoba-whisper-v2.0-faster",
+    "license": "模型卡与许可",
+    "files": [
+      {
+        "file": "config.json",
+        "url": "https://huggingface.co/kotoba-tech/kotoba-whisper-v2.0-faster/resolve/f44edd35eaeb2274e85ac7b31fb2c6f59ff1c4bc/config.json",
+        "size": 2394,
+        "sha256": "a9306624f5ec14270a014b647e5c316b6e03a662c369758d1b90697a7b0655b9"
+      },
+      {
+        "file": "model.bin",
+        "url": "https://huggingface.co/kotoba-tech/kotoba-whisper-v2.0-faster/resolve/f44edd35eaeb2274e85ac7b31fb2c6f59ff1c4bc/model.bin",
+        "size": 1512927867,
+        "sha256": "60d2bc2e33de9d43f2745be09caefe1161acab670f6796d4a750d8d848382b36"
+      },
+      {
+        "file": "preprocessor_config.json",
+        "url": "https://huggingface.co/kotoba-tech/kotoba-whisper-v2.0-faster/resolve/f44edd35eaeb2274e85ac7b31fb2c6f59ff1c4bc/preprocessor_config.json",
+        "size": 340,
+        "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711"
+      },
+      {
+        "file": "tokenizer.json",
+        "url": "https://huggingface.co/kotoba-tech/kotoba-whisper-v2.0-faster/resolve/f44edd35eaeb2274e85ac7b31fb2c6f59ff1c4bc/tokenizer.json",
+        "size": 2481381,
+        "sha256": "f70c9740a90657b489cf05b0fa0605c1d497db542f11a70a8cc80a025c94c7d8"
+      },
+      {
+        "file": "vocabulary.json",
+        "url": "https://huggingface.co/kotoba-tech/kotoba-whisper-v2.0-faster/resolve/f44edd35eaeb2274e85ac7b31fb2c6f59ff1c4bc/vocabulary.json",
+        "size": 1068114,
+        "sha256": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1"
+      }
+    ]
+  },
+  "hy": {
+    "name": "Hy-MT3 1.8B",
+    "kind": "translation",
+    "tag": "Q8_0",
+    "detail": "轻量本地翻译，适合日语对白。下载后可离线使用。",
+    "source": "https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF",
+    "license": "Apache 2.0",
+    "files": [
+      {
+        "file": "Hy-MT3-1.8B-Q8_0.gguf",
+        "url": "https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/resolve/02969629feae5b30a9c084179517a5de188f8862/Hy-MT3-1.8B-Q8_0.gguf",
+        "size": 1908528448,
+        "sha256": "03e246991a57d31fe01ac203331e032eabd327ffd0098e570411b811f6119af8"
+      }
+    ]
+  },
+  "gemma": {
+    "name": "TranslateGemma 4B",
+    "kind": "translation",
+    "tag": "Q4_K_M",
+    "detail": "本地多语种翻译。下载量及内存需求较高。",
+    "source": "https://ollama.com/library/translategemma:4b",
+    "license": "Gemma 使用条款",
+    "files": [
+      {
+        "file": "TranslateGemma-4B.gguf",
+        "url": "https://registry.ollama.ai/v2/library/translategemma/blobs/sha256:bdbf939b402e2f88fbe3e918beb777813009335756b4c17be7fe008dfe4815d4",
+        "size": 3298866368,
+        "sha256": "bdbf939b402e2f88fbe3e918beb777813009335756b4c17be7fe008dfe4815d4"
+      }
+    ]
+  },
+  "vad": {
+    "name": "Silero VAD v6",
+    "kind": "component",
+    "tag": "ONNX",
+    "detail": "听写时区分人声和停顿。",
+    "source": "https://github.com/SYSTRAN/faster-whisper/tree/v1.2.1/faster_whisper/assets",
+    "license": "模型来源",
+    "files": [
+      {
+        "file": "silero_vad_v6.onnx",
+        "url": "https://raw.githubusercontent.com/SYSTRAN/faster-whisper/v1.2.1/faster_whisper/assets/silero_vad_v6.onnx",
+        "size": 1245151,
+        "sha256": "4cbf549b8326f60f80f2536d9eefeb450a9abe83365a098031c89719f1be17d2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+.venv/
+.lab/
+__pycache__/
+*.pyc
+.runtime/
+dist/
+extension/parakeet.enabled
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.gguf
+*.onnx
+*.safetensors
+lab/sample.mp4
+lab/sample.vtt

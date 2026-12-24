@@ -1,0 +1,17 @@
+:root {
+  --ink: #1b2743;
+  --text: #303e60;
+  --muted: #606d87;
+  --accent: #4655cb;
+  --surface-alt: #f6f8fd;
+  --line: #e0e5f0;
+  --line-strong: #c5cde2;
+  --tint: #edf1ff;
+  --radius: 9px;
+}
+.primary:enabled:hover { background: #3746b2; border-color: #3746b2; }
+.primary:enabled:active { background: #313d9d; }
+:focus-visible { outline-color: var(--accent); }
+#models { color: #3a45b8; font-weight: 600; }
+#modelCenter { font-weight: 600; }
+#profiles [aria-current] { color: #3744b5; }

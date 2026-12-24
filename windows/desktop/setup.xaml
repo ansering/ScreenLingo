@@ -1,0 +1,138 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ScreenLingo · 安装向导" Width="676" Height="536"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize"
+        FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="14"
+        Foreground="#1B2743" Background="#F7F9FE" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#4053B9"/>
+      <Setter Property="Background" Value="#EEF1FF"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="Padding" Value="15,0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".82"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value=".64"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".50"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Text" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#536482"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="23"/>
+    </Style>
+    <Style x:Key="Heading" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="25"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Margin" Value="0,0,0,6"/>
+    </Style>
+    <Style x:Key="Step" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#4859C9"/>
+      <Setter Property="FontFamily" Value="Segoe UI"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="Margin" Value="0,0,15,0"/>
+    </Style>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#E1E6F4"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="14"/>
+      <Setter Property="Padding" Value="20,16"/>
+      <Setter Property="Margin" Value="0,18,0,14"/>
+    </Style>
+  </Window.Resources>
+  <Grid x:Name="Frame" Background="#F7F9FE">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="70"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="74"/>
+    </Grid.RowDefinitions>
+    <Border Background="White" BorderBrush="#E1E6F4" BorderThickness="0,0,0,1">
+      <DockPanel Margin="32,0">
+        <Border DockPanel.Dock="Left" Width="33" Height="33" CornerRadius="10">
+          <Border.Background>
+            <LinearGradientBrush EndPoint="1,1"><GradientStop Color="#357BED"/><GradientStop Color="#7350DD" Offset="1"/></LinearGradientBrush>
+          </Border.Background>
+          <Canvas Width="23" Height="23">
+            <Path Fill="White" Data="M 8,2 L 18,8 L 8,14 Z"/>
+            <Path Stroke="White" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M 3,18 L 8,18 M 12,18 L 20,18"/>
+          </Canvas>
+        </Border>
+        <TextBlock FontFamily="Segoe UI" FontSize="21" FontWeight="SemiBold" Margin="11,0,0,0" VerticalAlignment="Center">ScreenLingo</TextBlock>
+        <TextBlock x:Name="Version" Style="{StaticResource Text}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+      </DockPanel>
+    </Border>
+    <StackPanel x:Name="Welcome" Grid.Row="1" Margin="32,20,32,0">
+      <TextBlock Style="{StaticResource Heading}">在原网页看双语字幕</TextBlock>
+      <TextBlock Style="{StaticResource Text}">安装本机助手和浏览器扩展文件。首次使用需要在 Chrome 或 Edge 中加载一次扩展。</TextBlock>
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <TextBlock FontSize="15" FontWeight="SemiBold">按需下载，自己选模型</TextBlock>
+          <TextBlock Style="{StaticResource Text}" Margin="0,5,0,14">安装包不含模型。加载扩展后，模型管理中心会自动打开。可选择本机听写和翻译，也可以用自己的翻译 API。</TextBlock>
+          <TextBlock FontSize="15" FontWeight="SemiBold">仅安装到当前账户</TextBlock>
+          <TextBlock x:Name="Location" Style="{StaticResource Text}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="0,4,0,0"/>
+        </StackPanel>
+      </Border>
+      <DockPanel x:Name="Prerequisite">
+        <Button DockPanel.Dock="Right" Name="GetRuntime" Margin="14,0,0,0" Visibility="Collapsed">微软官方下载</Button>
+        <TextBlock Name="RuntimeStatus" Style="{StaticResource Text}" FontSize="13"/>
+      </DockPanel>
+      <StackPanel Name="Working" Visibility="Collapsed">
+        <ProgressBar x:Name="Progress" Maximum="100" Height="7" Foreground="#4859CC" Background="#DFE7FD" BorderThickness="0"/>
+        <TextBlock Name="StepStatus" Margin="0,8,0,0" Style="{StaticResource Text}"/>
+      </StackPanel>
+    </StackPanel>
+    <StackPanel x:Name="Guide" Grid.Row="1" Margin="32,20,32,0" Visibility="Collapsed">
+      <TextBlock x:Name="GuideTitle" Style="{StaticResource Heading}">最后一步，加载浏览器扩展</TextBlock>
+      <TextBlock Style="{StaticResource Text}">只需设置一次。之后看视频时，直接点浏览器工具栏里的 ScreenLingo。</TextBlock>
+      <Border Style="{StaticResource Card}" Padding="18,18">
+        <StackPanel>
+          <DockPanel>
+            <TextBlock Style="{StaticResource Step}">01</TextBlock>
+            <StackPanel>
+              <TextBlock FontSize="15" FontWeight="SemiBold">复制下方地址，粘贴到对应浏览器地址栏后回车</TextBlock>
+              <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <Button Name="Chrome">复制 Chrome 地址</Button>
+                <Button Name="Edge" Margin="10,0,0,0">复制 Edge 地址</Button>
+              </StackPanel>
+            </StackPanel>
+          </DockPanel>
+          <DockPanel Margin="0,18,0,0">
+            <TextBlock Style="{StaticResource Step}">02</TextBlock>
+            <Button Name="Copy" DockPanel.Dock="Right" Margin="10,0,0,0">复制扩展目录</Button>
+            <StackPanel>
+              <TextBlock FontSize="15" FontWeight="SemiBold">开启「开发者模式」，点「加载已解压的扩展程序」</TextBlock>
+              <TextBlock Style="{StaticResource Text}" Margin="0,3,0,0">在文件夹选择框中粘贴扩展目录，确认选择。</TextBlock>
+            </StackPanel>
+          </DockPanel>
+          <DockPanel Margin="0,18,0,0">
+            <TextBlock Style="{StaticResource Step}">03</TextBlock>
+            <StackPanel>
+              <TextBlock FontSize="15" FontWeight="SemiBold">在自动打开的模型管理中心选择模型</TextBlock>
+              <TextBlock Style="{StaticResource Text}" Margin="0,3,0,0">也可点击工具栏的扩展图标，进入「模型管理」。</TextBlock>
+            </StackPanel>
+          </DockPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+    <Border Grid.Row="2" Background="White" BorderBrush="#E1E6F4" BorderThickness="0,1,0,0">
+      <DockPanel Margin="32,0">
+        <Button x:Name="Primary" DockPanel.Dock="Right" Background="#4655CB" Foreground="White" Width="137" Height="41" FontSize="15">开始安装</Button>
+        <Button x:Name="Help" DockPanel.Dock="Right" Margin="0,0,12,0" Visibility="Collapsed">使用说明</Button>
+        <TextBlock Name="Footer" VerticalAlignment="Center" FontSize="13" Style="{StaticResource Text}" Margin="0,0,12,0">适用于全新安装。不会改动浏览器的安全设置。</TextBlock>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

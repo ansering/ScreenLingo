@@ -1,0 +1,36 @@
+The processor reads the next instruction.
+The decoder checks the operation.
+The load is still waiting for memory.
+We have to stall for one cycle.
+Now the data can be forwarded.
+There are thirty two registers.
+Do not reset the timer.
+The line is empty.
+Check the clock again.
+-
+This instruction reads a value from the cache.
+The blue line shows the address of the next instruction.
+We need to save the result before the clock changes.
+The second stage is waiting for the first one.
+The two signals change at exactly the same time.
+The new value is written into the register.
+The processor must wait for another memory request.
+Please compare the first number with the last one.
+The pipeline stops until the data is ready.
+This example takes a total of seven cycles.
+We can use a faster clock in this example.
+The memory controller sends a signal to the processor.
+The program reads the same value twice in a row.
+An instruction can depend on an earlier result.
+The delay becomes longer when the queue is full.
+Please remember to change the size of the buffer.
+The red arrow points to the second stage.
+We can test this circuit with a simple program.
+The answer is different after the second operation.
+The last instruction writes the result back to memory.
+-
+The cache is full.
+Stop the clock.
+Wait, wait for the next signal.
+Check the result one more time.
+That completes our demonstration.
